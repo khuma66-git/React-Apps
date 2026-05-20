@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import { v4 as uuidv4 } from "uuid";
 import { FaEdit } from "react-icons/fa";
+import deleteAll from './assets/deleteAll.svg'
 import { MdDeleteForever } from "react-icons/md";
+import { MdOutlineDeleteSweep } from "react-icons/md";
 import PopUp from './components/PopUp';
 
 
@@ -121,7 +123,7 @@ const unShowFinished=(e)=>{
       </div>
       <section className='todo-container  min-vh-70 overflow-y-auto bg-app px-md-3 py-md-3 py-2 mx-auto my-3'>
       <div className='d-block d-md-inline py-1 my-md-5 show-border'>
-        <input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span>
+        <input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span><img src={deleteAll} className='bg-info' ></img>
       </div>
       {todos.map((obj) => {
         return (finished || !obj.isCompleted) && <div key={obj.id} className={obj.isCompleted?'todos bg-voilet rounded-pill d-flex justify-content-between py-1 my-3 opacity-50  flex-wrap app-text align-items-center':'app-text flex-wrap todos bg-voilet rounded-pill d-flex justify-content-between align-items-center py-1 my-3'}>
