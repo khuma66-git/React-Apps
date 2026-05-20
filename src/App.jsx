@@ -6,6 +6,7 @@ import deleteAll from './assets/deleteAll.svg'
 import { MdDeleteForever } from "react-icons/md";
 import { MdOutlineDeleteSweep } from "react-icons/md";
 import PopUp from './components/PopUp';
+import PopUpClear from './components/PopUpClear';
 
 
 function App() {
@@ -24,10 +25,16 @@ function App() {
     localStorage.setItem("todos",JSON.stringify(todos))    
   }, [todos])
 
-  useEffect(() => {
+  function  clearStorage (e, isClear) {
+    if(isClear){
     localStorage.clear()   
-    setTodos([]) 
-  }, [clear])
+    setTodos([])
+    setClear(false) 
+    }
+    else{
+      return;
+    }
+  }
 
   
 
@@ -45,6 +52,7 @@ function App() {
 
   const handleKeydown = (e) => {
     if (e.key === "Enter") {
+
       handleAdd();
     }
   }
@@ -109,10 +117,7 @@ const unShowFinished=(e)=>{
   setFinished(!finished)
 
 }
-  /*-----------Clear Storage Toggle ----------*/
-const clearStorage=(e)=>{
-       setClear(!clear);
-}
+
 
   return (
     <>
@@ -133,7 +138,7 @@ const clearStorage=(e)=>{
       </div>
       <section className='todo-container  min-vh-70 overflow-y-auto bg-app px-md-3 py-md-3 py-2 mx-auto my-3'>
       <div className='d-flex align-items-center justify-content-md-between justify-content-around py-1 my-md-5 show-border'>
-        <div><input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span></div><button onClick={clearStorage} className='btn-clear me-3 my-1'><img src={deleteAll} className='bg-info me-3 mb-1' ></img></button>
+        <div><input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span></div><button onClick={(e)=>{setClear(true)}} className='btn-clear me-3 my-1'data-bs-toggle="modal" data-bs-target="#popUpClear"><img src={deleteAll} className='bg-info me-3 mb-1' ></img></button>
       </div>
       {todos.map((obj) => {
         return (finished || !obj.isCompleted) && <div key={obj.id} className={obj.isCompleted?'todos bg-voilet rounded-pill d-flex justify-content-between py-1 my-3 opacity-50  flex-wrap app-text align-items-center':'app-text flex-wrap todos bg-voilet rounded-pill d-flex justify-content-between align-items-center py-1 my-3'}>
@@ -150,7 +155,7 @@ const clearStorage=(e)=>{
 
       <div className="ticks"></div>
       <PopUp deleteId = {deleteId} isConfirmed ={deleteConfirmed} />
-        
+        <PopUpClear isClear={clear} clearStorage={clearStorage}/>
        <div className="ticks"></div>
       <section id="spacer"></section>
     </>

@@ -2,7 +2,6 @@ import React,{useState} from 'react'
 import '../index.css'
 
 
-
 const PopUp = (props) => {
    const [confirmed, setConfirmed] = useState(false);
   return (
