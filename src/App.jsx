@@ -11,6 +11,7 @@ import PopUp from './components/PopUp';
 function App() {
   const [todo, setTodo] = useState("")
   const [finished, setFinished] = useState(true);
+  const [clear, setClear] = useState(false);
   const [deleteId, setDeleteId] = useState(null)
   const [todos, setTodos] = useState(()=>{
         let todosStored = JSON.parse(localStorage.getItem("todos"));
@@ -22,6 +23,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem("todos",JSON.stringify(todos))    
   }, [todos])
+
+  useEffect(() => {
+    localStorage.clear()   
+    setTodos([]) 
+  }, [clear])
 
   
 
@@ -98,10 +104,14 @@ function App() {
     setTodos(newTodos); //newTodos create new refrence hence re render
     }
 
-  /*-----------unShow Finished----------*/
+  /*-----------unShow Finished Toggle----------*/
 const unShowFinished=(e)=>{
   setFinished(!finished)
 
+}
+  /*-----------Clear Storage Toggle ----------*/
+const clearStorage=(e)=>{
+       setClear(!clear);
 }
 
   return (
@@ -122,8 +132,8 @@ const unShowFinished=(e)=>{
         <h4 className='app-text'>My Todos List</h4>
       </div>
       <section className='todo-container  min-vh-70 overflow-y-auto bg-app px-md-3 py-md-3 py-2 mx-auto my-3'>
-      <div className='d-block d-md-inline py-1 my-md-5 show-border'>
-        <input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span><img src={deleteAll} className='bg-info' ></img>
+      <div className='d-flex align-items-center justify-content-md-between justify-content-around py-1 my-md-5 show-border'>
+        <div><input className="ms-4  border-success " type='checkbox' checked={finished} onChange={unShowFinished}></input><span className='mx-1 mt-lg-0 mt-2 text-white fst-italic app-text'>Show Finished</span></div><button onClick={clearStorage} className='btn-clear me-3 my-1'><img src={deleteAll} className='bg-info me-3 mb-1' ></img></button>
       </div>
       {todos.map((obj) => {
         return (finished || !obj.isCompleted) && <div key={obj.id} className={obj.isCompleted?'todos bg-voilet rounded-pill d-flex justify-content-between py-1 my-3 opacity-50  flex-wrap app-text align-items-center':'app-text flex-wrap todos bg-voilet rounded-pill d-flex justify-content-between align-items-center py-1 my-3'}>

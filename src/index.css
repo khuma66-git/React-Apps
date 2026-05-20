@@ -29,6 +29,12 @@
 .min-vh-70 {
   min-height: 70vh !important;
 }
+.btn-clear{
+  height:26px !important;
+  width:26px !important;
+  
+
+}
 @media (min-width: 768px) {
   .todo-container {
     width: 75%;
